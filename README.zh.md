@@ -1,9 +1,11 @@
 # Nextless（中文）
 
-[![CI](https://github.com/RevolutionLA/nextless/actions/workflows/ci.yml/badge.svg)](https://github.com/RevolutionLA/nextless/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/RevolutionLA/nextless)](https://github.com/RevolutionLA/nextless/releases)
+[![CI](https://github.com/RevolutionLA-Bot/nextless/actions/workflows/ci.yml/badge.svg)](https://github.com/RevolutionLA-Bot/nextless/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/RevolutionLA-Bot/nextless)](https://github.com/RevolutionLA-Bot/nextless/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![en · zh](https://img.shields.io/badge/docs-en%20%C2%B7%20zh-blue)](README.md)
+
+> 同步维护于 [GitCode](https://gitcode.com/LLLAAAAA/nextless) 与 [GitHub](https://github.com/RevolutionLA-Bot/nextless)，两边内容保持一致，欢迎在任一平台提 Issue / PR。
 
 **fcitx5 的按住说话语音输入 —— 按住一个键、说话、松手，文字直接落在光标处。**
 
@@ -118,7 +120,7 @@ curl -fsSL https://raw.githubusercontent.com/RevolutionLA/nextless/main/tools/in
 
 ```bash
 sudo apt install -y build-essential dpkg-dev debhelper git
-git clone https://github.com/RevolutionLA/nextless.git
+git clone https://github.com/RevolutionLA-Bot/nextless.git
 cd nextless
 sudo apt build-dep ./          # 依赖清单以 debian/control 为准，不在 README 里维护第二份
 dpkg-buildpackage -us -uc -b   # 不加 -d，构建前会把这份清单真检查一遍
@@ -127,7 +129,7 @@ sudo apt install ../fcitx5-nextless_*.deb && fcitx5 -r -d
 
 CI 每个 PR 都会构建这个包、装进干净的 runner、再卸载检查不留残余，所以打包不是二等路径。
 模型文件刻意**不在**包里（约 1.6 GB）——下面的第 4 步按需下载。包发布在
-[GitHub Releases](https://github.com/RevolutionLA/nextless/releases)（附 sha256sums）；
+[GitHub Releases](https://github.com/RevolutionLA-Bot/nextless/releases)（附 sha256sums）；
 apt 源与 AUR 还没上线（#35）。
 
 ### 1. 构建
@@ -143,7 +145,7 @@ sudo apt install -y g++ meson ninja-build git \
 # Fedora：dnf install gcc-c++ meson ninja-build pkgconf-pkg-config fcitx5-devel libpulse-devel \
 #         libebur128-devel libcurl-devel speexdsp-devel soxr-devel   （CI 还没验过）
 
-git clone https://github.com/RevolutionLA/nextless.git
+git clone https://github.com/RevolutionLA-Bot/nextless.git
 cd nextless
 meson setup build --prefix=/usr --buildtype=release
 ninja -C build
@@ -424,7 +426,7 @@ Nextless fork 自 **xander-lin 的 [vinput](https://github.com/xander-lin/vinput
 
 ## 后续计划
 
-在 [GitHub Issues](https://github.com/RevolutionLA/nextless/issues) 里跟踪的是具体待办，
+在 [GitHub Issues](https://github.com/RevolutionLA-Bot/nextless/issues) 里跟踪的是具体待办，
 下面是方向。
 
 ### 按「能不能装、能不能交接」排序（2026-10-05 审查）
@@ -433,10 +435,10 @@ Nextless fork 自 **xander-lin 的 [vinput](https://github.com/xander-lin/vinput
 
 | | 事项 | 完成标准 |
 |---|---|---|
-| 1 | **CI 是红的**：debug 任务里的 `cloud_provider_queue` 失败。provider 先触发错误回调、再在作用域退出时删除临时 WAV，测试立刻 `exists()` 检查，撞上清理时序——release 只是侥幸跑赢。**已修复，[#10](https://github.com/RevolutionLA/nextless/pull/10)**——四个 provider 现在都在回调触发前删掉临时 WAV（CI debug 任务间歇性捕获；本地用 `taskset -c 0` 复现概率约 5%）。 | ✅ 两种构建都绿；修复比这条完成标准更严——「先回调、后清理」已不合法，断言保持严格而非放宽 |
-| 2 | **`/etc/nextless` 的默认配置从未被安装**：配置读取逻辑会去读它、并在首次使用时复制到 `~/.config/nextless/`，但没有任何 install 规则把它装进去——所以源码安装实际上一直在用编译进代码的默认值。**已修复，[#11](https://github.com/RevolutionLA/nextless/pull/11)**——meson 现在把示例以 `*.json` 装进构建时的 `sysconfdir`/nextless，并把同一路径编译进 loader，安装与读取不可能再漂移；CI 会做 staged install，随包示例（自 `hotwords.json` 起共六份）少装一个就红。 | ✅ meson 确实会装——发行版构建是 `/etc/nextless`（`--sysconfdir=/etc`），普通源码安装是 `/usr/local/etc/nextless`，与 loader 读取的路径同源 |
-| 3 | **没模型/没二进制时的首次运行**：现在只会显示 `Zipformer: spawn failed` / `recognition failed`，完全不提示要下载什么。**已修复，[#12](https://github.com/RevolutionLA/nextless/pull/12)**——provider 在 spawn 前预检运行时与每个模型文件，报出具体路径；面板显示「sherpa-onnx runtime missing / offline model missing」并指向 README（`test_missing_components` 用假 `$HOME` 覆盖全部四条失败路径）。 | ✅ 面板说清缺哪一块、并指到 README 的下载小节；实际找过的路径进 fcitx5 日志（也是下面向导的前置） |
-| 4 | **真正的安装与卸载路径**：`.deb` 那一半已经落地——**[#34](https://github.com/RevolutionLA/nextless/pull/34)**（打包、依赖清单、CI 里装完再卸载的断言）与 **[#38](https://github.com/RevolutionLA/nextless/pull/38)**（发布到 Releases 附 `sha256sums.txt`、`tools/install-deb.sh` 一条命令，校验在 [#51](https://github.com/RevolutionLA/nextless/pull/51) 改成 fail-closed）；模型获取是 `nextless-get-models`（[#5](https://github.com/RevolutionLA/nextless/issues/5)）。回滚已写进文档（README「卸载与回滚」：`apt remove` 与 `purge` 的差别、用 `dpkg -i` 降级、meson 的 install-log 清单，以及用 `fcitx5-diagnose` 核对真正加载的版本），卸载/清除的残余检查也已在 CI 里跑。**还差的是一件人工活：在干净的 Ubuntu 虚拟机上真人念一句。**AUR 排在 [#35](https://github.com/RevolutionLA/nextless/issues/35)。 | VM 安装 ✅ CI 已覆盖，真人念一句 ⏳ 需要人，`apt remove` 不留残余 ✅，回滚有文档 ✅ |
+| 1 | **CI 是红的**：debug 任务里的 `cloud_provider_queue` 失败。provider 先触发错误回调、再在作用域退出时删除临时 WAV，测试立刻 `exists()` 检查，撞上清理时序——release 只是侥幸跑赢。**已修复，[#10](https://github.com/RevolutionLA-Bot/nextless/pull/10)**——四个 provider 现在都在回调触发前删掉临时 WAV（CI debug 任务间歇性捕获；本地用 `taskset -c 0` 复现概率约 5%）。 | ✅ 两种构建都绿；修复比这条完成标准更严——「先回调、后清理」已不合法，断言保持严格而非放宽 |
+| 2 | **`/etc/nextless` 的默认配置从未被安装**：配置读取逻辑会去读它、并在首次使用时复制到 `~/.config/nextless/`，但没有任何 install 规则把它装进去——所以源码安装实际上一直在用编译进代码的默认值。**已修复，[#11](https://github.com/RevolutionLA-Bot/nextless/pull/11)**——meson 现在把示例以 `*.json` 装进构建时的 `sysconfdir`/nextless，并把同一路径编译进 loader，安装与读取不可能再漂移；CI 会做 staged install，随包示例（自 `hotwords.json` 起共六份）少装一个就红。 | ✅ meson 确实会装——发行版构建是 `/etc/nextless`（`--sysconfdir=/etc`），普通源码安装是 `/usr/local/etc/nextless`，与 loader 读取的路径同源 |
+| 3 | **没模型/没二进制时的首次运行**：现在只会显示 `Zipformer: spawn failed` / `recognition failed`，完全不提示要下载什么。**已修复，[#12](https://github.com/RevolutionLA-Bot/nextless/pull/12)**——provider 在 spawn 前预检运行时与每个模型文件，报出具体路径；面板显示「sherpa-onnx runtime missing / offline model missing」并指向 README（`test_missing_components` 用假 `$HOME` 覆盖全部四条失败路径）。 | ✅ 面板说清缺哪一块、并指到 README 的下载小节；实际找过的路径进 fcitx5 日志（也是下面向导的前置） |
+| 4 | **真正的安装与卸载路径**：`.deb` 那一半已经落地——**[#34](https://github.com/RevolutionLA-Bot/nextless/pull/34)**（打包、依赖清单、CI 里装完再卸载的断言）与 **[#38](https://github.com/RevolutionLA-Bot/nextless/pull/38)**（发布到 Releases 附 `sha256sums.txt`、`tools/install-deb.sh` 一条命令，校验在 [#51](https://github.com/RevolutionLA-Bot/nextless/pull/51) 改成 fail-closed）；模型获取是 `nextless-get-models`（[#5](https://github.com/RevolutionLA-Bot/nextless/issues/5)）。回滚已写进文档（README「卸载与回滚」：`apt remove` 与 `purge` 的差别、用 `dpkg -i` 降级、meson 的 install-log 清单，以及用 `fcitx5-diagnose` 核对真正加载的版本），卸载/清除的残余检查也已在 CI 里跑。**还差的是一件人工活：在干净的 Ubuntu 虚拟机上真人念一句。**AUR 排在 [#35](https://github.com/RevolutionLA-Bot/nextless/issues/35)。 | VM 安装 ✅ CI 已覆盖，真人念一句 ⏳ 需要人，`apt remove` 不留残余 ✅，回滚有文档 ✅ |
 | 5 | **DeepFilterNet 从没真跑过**：测试全用桩二进制驱动，真实 `deep-filter` 单句耗时从未测过。**2026-10-11 已用真实二进制测过**：`BACKENDS="deepfilter" tools/benchmark/run_bench.sh` 驱动 `deep_filter 0.5.6`，7/7 句（4.7–10 秒），每句 1.0–1.3 秒、RTF 0.13–0.16、子进程 60 MB RSS。选项保留；同一次测量挖出并修掉了 [issue #61](https://github.com/RevolutionLA/nextless/issues/61)（这个降噪器原先每句结尾少 69–97 ms）。 | ✅ [docs/benchmarks.md](docs/benchmarks.md) 里有这一行，以及随包的 machine header 与原始 JSONL |
 | 6 | **与打字侧输入法共存**：写清支持的组合（wetype、fcitx5 拼音）和抢键规则。 | 一份短文档，外加每个组合一次冒烟验证 |
 
@@ -446,10 +448,10 @@ Nextless fork 自 **xander-lin 的 [vinput](https://github.com/xander-lin/vinput
 - [x] 热词 / 自定义词组：`~/.config/nextless/hotwords.json` 错词纠正表（所有后端）；模型内部偏置仍未接
 - [x] 首次运行向导，自动选对 sherpa-onnx 构建（x86_64 / aarch64）—— `nextless-get-models`
 - [x] `.deb` 打包：CI 构建、发布到 GitHub Releases 并附 `sha256sums.txt`、一条命令安装
-      —— ** Fixed in [#34](https://github.com/RevolutionLA/nextless/pull/34)**（打包）
-      与 **[#38](https://github.com/RevolutionLA/nextless/pull/38)**（发布 + `tools/install-deb.sh`）
+      —— ** Fixed in [#34](https://github.com/RevolutionLA-Bot/nextless/pull/34)**（打包）
+      与 **[#38](https://github.com/RevolutionLA-Bot/nextless/pull/38)**（发布 + `tools/install-deb.sh`）
 - [ ] apt 源：让升级走 `apt upgrade`，而不是重跑一次安装脚本
-- [ ] AUR 上的 `fcitx5-nextless` —— 记在 [#35](https://github.com/RevolutionLA/nextless/issues/35)
+- [ ] AUR 上的 `fcitx5-nextless` —— 记在 [#35](https://github.com/RevolutionLA-Bot/nextless/issues/35)
 - [x] A/B 基准脚手架，公开每个模型的 CER / 延迟 / RTF / RSS
       （`tools/benchmark/` + [docs/benchmarks.md](docs/benchmarks.md)；CER 列等核过源的转写
       ——语料自己录，方法已写进文档）

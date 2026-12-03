@@ -6,7 +6,7 @@ pkgver=0.2.0.r0.0000000
 pkgrel=1
 pkgdesc="Push-to-talk voice input addon for fcitx5 with a configurable hotkey (offline-first, Linux Typeless)"
 arch=('x86_64' 'aarch64')
-url="https://github.com/RevolutionLA/nextless"
+url="https://github.com/RevolutionLA-Bot/nextless"
 license=('MIT')
 depends=('fcitx5' 'libebur128' 'libpulse' 'curl' 'speexdsp' 'libsoxr')
 makedepends=('git' 'meson' 'ninja')
@@ -16,7 +16,7 @@ optdepends=('sherpa-onnx: local offline ASR backends (zipformer / fire-red)'
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 install=PKGBUILD.install
-source=("$_pkgname::git+https://github.com/RevolutionLA/nextless.git")
+source=("$_pkgname::git+https://github.com/RevolutionLA-Bot/nextless.git")
 sha256sums=('SKIP')
 backup=(
     'etc/nextless/advanced.json'

@@ -1,9 +1,11 @@
 # Nextless
 
-[![CI](https://github.com/RevolutionLA/nextless/actions/workflows/ci.yml/badge.svg)](https://github.com/RevolutionLA/nextless/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/RevolutionLA/nextless)](https://github.com/RevolutionLA/nextless/releases)
+[![CI](https://github.com/RevolutionLA-Bot/nextless/actions/workflows/ci.yml/badge.svg)](https://github.com/RevolutionLA-Bot/nextless/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/RevolutionLA-Bot/nextless)](https://github.com/RevolutionLA-Bot/nextless/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![en · zh](https://img.shields.io/badge/docs-en%20%C2%B7%20zh-blue)](README.zh.md)
+
+> Maintained on both [GitCode](https://gitcode.com/LLLAAAAA/nextless) and [GitHub](https://github.com/RevolutionLA-Bot/nextless) — the two stay in sync; feel free to open issues or PRs on either.
 
 **Push-to-talk voice input for fcitx5 — hold a key, speak, release, and the text lands at your cursor.**
 
@@ -146,7 +148,7 @@ package themselves:
 
 ```bash
 sudo apt install -y build-essential dpkg-dev debhelper git
-git clone https://github.com/RevolutionLA/nextless.git
+git clone https://github.com/RevolutionLA-Bot/nextless.git
 cd nextless
 sudo apt build-dep ./          # the dependency list comes from debian/control, not from this README
 dpkg-buildpackage -us -uc -b   # without -d, so that list is checked before building
@@ -166,7 +168,7 @@ sudo apt install -y g++ meson ninja-build git \
 # Fedora: dnf install gcc-c++ meson ninja-build pkgconf-pkg-config fcitx5-devel libpulse-devel \
 #         libebur128-devel libcurl-devel speexdsp-devel soxr-devel   (not CI-verified yet)
 
-git clone https://github.com/RevolutionLA/nextless.git
+git clone https://github.com/RevolutionLA-Bot/nextless.git
 cd nextless
 meson setup build --prefix=/usr --buildtype=release
 ninja -C build
@@ -470,7 +472,7 @@ License: **MIT** — see [LICENSE](LICENSE), which retains the upstream copyrigh
 
 ## Roadmap
 
-Active work is tracked as [GitHub Issues](https://github.com/RevolutionLA/nextless/issues);
+Active work is tracked as [GitHub Issues](https://github.com/RevolutionLA-Bot/nextless/issues);
 the list below is the direction, not the queue.
 
 ### Ordered by the goal, not by fun (review, 2026-10-05)
@@ -479,10 +481,10 @@ Each item has a finish line, so whoever picks it up knows when it is done.
 
 | | Item | Done when |
 |---|---|---|
-| 1 | **CI is red**: `cloud_provider_queue` fails in the *debug* job. The provider's error callback fires before the temp WAV is removed (the deletion lives in a scope guard), so the test's `exists()` check races cleanup — release passes by luck. **Fixed in [#10](https://github.com/RevolutionLA/nextless/pull/10)** — all four providers now delete the WAV *before* the callback (caught intermittently by CI's debug job; local reproduction under `taskset -c 0` is probabilistic, ~5% on the old code). | ✅ CI is green in both build types; the fix is stronger than this finish line — callback-then-cleanup is now illegal, so the assertion stays strict instead of tolerating it |
-| 2 | **`/etc/nextless` defaults are never installed**: the config loader reads them and copies them into `~/.config/nextless/` on first use, but no install rule ships them, so every source install silently runs on compiled-in defaults. **Fixed in [#11](https://github.com/RevolutionLA/nextless/pull/11)** — meson installs the examples as `*.json` into the build's `sysconfdir`/nextless and compiles the same path into the loader, so install and read cannot drift; CI does a staged install and fails if any packaged example stops landing (six since `hotwords.json`). | ✅ meson ships them — `/etc/nextless` for distro builds (`--sysconfdir=/etc`), `/usr/local/etc/nextless` for a plain source install, the same path the loader reads |
-| 3 | **First run without models or binaries**: a missing sherpa-onnx runtime or model currently surfaces as `Zipformer: spawn failed` / `recognition failed`, with no hint of what to download. **Fixed in [#12](https://github.com/RevolutionLA/nextless/pull/12)** — providers pre-check the runtime and each model file and report the exact path; the panel shows "sherpa-onnx runtime missing" / "offline model missing" with the README pointer (`test_missing_components` drives all four paths against a fake `$HOME`). | ✅ the input panel names the piece and points at the README's download section; the exact path it looked for goes to the fcitx5 log (and feeds the wizard below) |
-| 4 | **Real install and removal path**: the `.deb` half is **Fixed in [#34](https://github.com/RevolutionLA/nextless/pull/34)** (packaging, dependency list, install/purge assertions in CI) and **[#38](https://github.com/RevolutionLA/nextless/pull/38)** (published on Releases with `sha256sums.txt`, `tools/install-deb.sh` one-command route, fail-closed digest check in [#51](https://github.com/RevolutionLA/nextless/pull/51)); model fetch is `nextless-get-models` ([#5](https://github.com/RevolutionLA/nextless/issues/5)). Rollback is now documented (README "Rolling back": `apt remove` vs `purge`, downgrading with `dpkg -i`, the meson install-log manifest, and `fcitx5-diagnose` as the version check), and remove/purge debris checks run in CI. **Still open: a human dictating one sentence on a clean Ubuntu VM.** AUR is [#35](https://github.com/RevolutionLA/nextless/issues/35). | VM install ✅ in CI, dictate-on-VM ⏳ needs a person, `apt remove` leaves no debris ✅, rollback documented ✅ |
+| 1 | **CI is red**: `cloud_provider_queue` fails in the *debug* job. The provider's error callback fires before the temp WAV is removed (the deletion lives in a scope guard), so the test's `exists()` check races cleanup — release passes by luck. **Fixed in [#10](https://github.com/RevolutionLA-Bot/nextless/pull/10)** — all four providers now delete the WAV *before* the callback (caught intermittently by CI's debug job; local reproduction under `taskset -c 0` is probabilistic, ~5% on the old code). | ✅ CI is green in both build types; the fix is stronger than this finish line — callback-then-cleanup is now illegal, so the assertion stays strict instead of tolerating it |
+| 2 | **`/etc/nextless` defaults are never installed**: the config loader reads them and copies them into `~/.config/nextless/` on first use, but no install rule ships them, so every source install silently runs on compiled-in defaults. **Fixed in [#11](https://github.com/RevolutionLA-Bot/nextless/pull/11)** — meson installs the examples as `*.json` into the build's `sysconfdir`/nextless and compiles the same path into the loader, so install and read cannot drift; CI does a staged install and fails if any packaged example stops landing (six since `hotwords.json`). | ✅ meson ships them — `/etc/nextless` for distro builds (`--sysconfdir=/etc`), `/usr/local/etc/nextless` for a plain source install, the same path the loader reads |
+| 3 | **First run without models or binaries**: a missing sherpa-onnx runtime or model currently surfaces as `Zipformer: spawn failed` / `recognition failed`, with no hint of what to download. **Fixed in [#12](https://github.com/RevolutionLA-Bot/nextless/pull/12)** — providers pre-check the runtime and each model file and report the exact path; the panel shows "sherpa-onnx runtime missing" / "offline model missing" with the README pointer (`test_missing_components` drives all four paths against a fake `$HOME`). | ✅ the input panel names the piece and points at the README's download section; the exact path it looked for goes to the fcitx5 log (and feeds the wizard below) |
+| 4 | **Real install and removal path**: the `.deb` half is **Fixed in [#34](https://github.com/RevolutionLA-Bot/nextless/pull/34)** (packaging, dependency list, install/purge assertions in CI) and **[#38](https://github.com/RevolutionLA-Bot/nextless/pull/38)** (published on Releases with `sha256sums.txt`, `tools/install-deb.sh` one-command route, fail-closed digest check in [#51](https://github.com/RevolutionLA-Bot/nextless/pull/51)); model fetch is `nextless-get-models` ([#5](https://github.com/RevolutionLA-Bot/nextless/issues/5)). Rollback is now documented (README "Rolling back": `apt remove` vs `purge`, downgrading with `dpkg -i`, the meson install-log manifest, and `fcitx5-diagnose` as the version check), and remove/purge debris checks run in CI. **Still open: a human dictating one sentence on a clean Ubuntu VM.** AUR is [#35](https://github.com/RevolutionLA-Bot/nextless/issues/35). | VM install ✅ in CI, dictate-on-VM ⏳ needs a person, `apt remove` leaves no debris ✅, rollback documented ✅ |
 | 5 | **DeepFilterNet has never run for real**: the tests drive it with stub binaries, so one-shot `deep-filter` cost per utterance is unmeasured. **Measured 2026-10-11** with `BACKENDS="deepfilter" tools/benchmark/run_bench.sh` against `deep_filter 0.5.6` — 7/7 utterances (4.7–10 s), 1.0–1.3 s each, RTF 0.13–0.16, 60 MB child RSS. The option stays, and the same run found and fixed [issue #61](https://github.com/RevolutionLA/nextless/issues/61) (the denoiser had been dropping 69–97 ms off the end of every take). | ✅ [docs/benchmarks.md](docs/benchmarks.md) carries the row plus the committed machine header and raw JSONL |
 | 6 | **Coexistence with the typing-side IME**: document the supported combinations (wetype, fcitx5 pinyin) and the key-collision rules. | a short doc plus one smoke test per combination |
 
@@ -493,12 +495,12 @@ The longer-term list:
 - [x] First-run wizard that downloads the right sherpa-onnx build (x86_64 / aarch64) — `nextless-get-models`
 - [x] `.deb` packaging: built in CI, published on GitHub Releases with
       `sha256sums.txt`, and installed by one command — **Fixed in
-      [#34](https://github.com/RevolutionLA/nextless/pull/34)** (packaging) and
-      **[#38](https://github.com/RevolutionLA/nextless/pull/38)** (publishing +
+      [#34](https://github.com/RevolutionLA-Bot/nextless/pull/34)** (packaging) and
+      **[#38](https://github.com/RevolutionLA-Bot/nextless/pull/38)** (publishing +
       `tools/install-deb.sh`)
 - [ ] An apt repository, so upgrades arrive through `apt upgrade` instead of
       re-running the installer
-- [ ] `fcitx5-nextless` in the AUR — tracked as [#35](https://github.com/RevolutionLA/nextless/issues/35)
+- [ ] `fcitx5-nextless` in the AUR — tracked as [#35](https://github.com/RevolutionLA-Bot/nextless/issues/35)
 - [x] A/B benchmark harness publishing CER / latency / RTF / RSS per model
       (`tools/benchmark/` + [docs/benchmarks.md](docs/benchmarks.md); CER rows
       still need verified transcripts — recording one's own corpus is documented)
