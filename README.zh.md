@@ -109,7 +109,7 @@ Linux 上的语音转文字工具不少，但**不打断你工作的听写**很�
 fcitx5）全部交给发行版自己的 apt 解析：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/RevolutionLA/nextless/main/tools/install-deb.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/RevolutionLA-Bot/nextless/main/tools/install-deb.sh | sudo bash
 ```
 
 脚本最后会打印它不会替你做的那两步：`nextless-get-models --zipformer --punctuation`
@@ -461,3 +461,13 @@ Nextless fork 自 **xander-lin 的 [vinput](https://github.com/xander-lin/vinput
 - [x] 静音是 no-op：不再报 `ASR error: empty result`，FireRed 的 `<sil>` 也不会进文档
 - [x] 提示音已随包附带（`tools/gen_sounds.py` 可重新生成）
 - [x] DeepFilterNet3 作为可选降噪：外部进程有超时上限，失败一律退回 speexdsp
+
+---
+
+## 找得到我 / Find me
+
+刘昂（RevolutionLA）—— 做本地优先的 AI 工具、开源硬件和昇腾部署。这个项目在 [GitHub](https://github.com/RevolutionLA-Bot/nextless) 与 [GitCode](https://gitcode.com/LLLAAAAA/nextless) 同步维护。
+
+[GitHub 主页](https://github.com/RevolutionLA-Bot) · [GitCode 主页](https://gitcode.com/LLLAAAAA) · [个人站](https://revolutionla-bot.github.io/) · 公众号《理工男的内心骄傲》
+
+有问题请开 Issue；想聊聊合作，欢迎邮件 [liuang0307@foxmail.com](mailto:liuang0307@foxmail.com)。

@@ -81,7 +81,7 @@ jobs:
           ## Install / update
 
           ```
-          curl -fsSL https://raw.githubusercontent.com/RevolutionLA/nextless/main/tools/install-deb.sh | sudo bash
+          curl -fsSL https://raw.githubusercontent.com/RevolutionLA-Bot/nextless/main/tools/install-deb.sh | sudo bash
           ```
 
           The installer checks the .deb against `sha256sums.txt` below and refuses to install

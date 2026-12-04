@@ -135,7 +135,7 @@ clipboard round-trip, no focus stealing.
 Release, verifies the sha256, and lets apt resolve every dependency (fcitx5 included):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/RevolutionLA/nextless/main/tools/install-deb.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/RevolutionLA-Bot/nextless/main/tools/install-deb.sh | sudo bash
 ```
 
 The script ends by printing the two steps it will not do for you: `nextless-get-models
@@ -510,3 +510,13 @@ The longer-term list:
 - [x] Notification sounds ship with the package (`tools/gen_sounds.py` regenerates them)
 - [x] DeepFilterNet3 as an opt-in denoiser, with a bounded subprocess and a speexdsp fallback
 - [x] Chinese documentation (`README.zh.md`)
+
+---
+
+## Find me
+
+I'm Liu Ang (RevolutionLA) — I build local-first AI tools, open hardware and Ascend/NPU deployment tooling. This project is maintained on both [GitHub](https://github.com/RevolutionLA-Bot/nextless) and [GitCode](https://gitcode.com/LLLAAAAA/nextless).
+
+[GitHub profile](https://github.com/RevolutionLA-Bot) · [GitCode profile](https://gitcode.com/LLLAAAAA) · [Website](https://revolutionla-bot.github.io/) · WeChat official account:《理工男的内心骄傲》(Chinese)
+
+Questions? Open an issue. For collaborations, email [liuang0307@foxmail.com](mailto:liuang0307@foxmail.com).
